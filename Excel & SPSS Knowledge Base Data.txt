@@ -1,0 +1,250 @@
+=== MICROSOFT EXCEL: DESCRIPTIVE STATISTICS & PROBABILITY ===
+Mean (Average): =AVERAGE(A2:A100)
+Median: =MEDIAN(A2:A100)
+Mode: =MODE.SNGL(A2:A100)
+Sample Standard Deviation: =STDEV.S(A2:A100)
+Population Standard Deviation: =STDEV.P(A2:A100)
+Sample Variance: =VAR.S(A2:A100)
+Skewness: =SKEW(A2:A100)
+Kurtosis: =KURT(A2:A100)
+Quartiles & Percentiles: =QUARTILE.INC(A2:A100, 1) for Q1, =PERCENTILE.INC(A2:A100, 0.95) for 95th percentile.
+Normal Distribution PDF/CDF: =NORM.DIST(x, mean, standard_dev, cumulative) -> Use TRUE for cumulative probability P(X <= x), FALSE for PDF.
+Inverse Normal Distribution (Critical Z / VaR): =NORM.INV(probability, mean, standard_dev) and Standard Normal =NORM.S.INV(0.05).
+Binomial Distribution: =BINOM.DIST(number_s, trials, probability_s, cumulative).
+Poisson Distribution: =POISSON.DIST(x, mean, cumulative).
+
+=== MICROSOFT EXCEL: FINANCIAL & QUANTITATIVE FUNCTIONS ===
+Net Present Value (NPV): =NPV(rate, value1, value2, ...) -> Note: Add initial investment (CF0) outside NPV function: =NPV(rate, CF1:CF5) + CF0.
+Internal Rate of Return (IRR): =IRR(values)
+Present Value (PV): =PV(rate, nper, pmt, [fv], [type])
+Future Value (FV): =FV(rate, nper, pmt, [pv], [type])
+Loan Payment (PMT): =PMT(rate, nper, pv) -> Divide annual rate by 12 and multiply years by 12 for monthly payments.
+Correlation Coefficient (Pearson r): =CORREL(array1, array2)
+Covariance (Sample): =COVARIANCE.S(array1, array2)
+Linear Regression Slope & Intercept: =SLOPE(known_y's, known_x's) and =INTERCEPT(known_y's, known_x's)
+R-Squared: =RSQ(known_y's, known_x's)
+
+=== MICROSOFT EXCEL: DATA LOOKUP & CONDITIONAL ANALYSIS ===
+XLOOKUP (Modern Lookup): =XLOOKUP(lookup_value, lookup_array, return_array, "Not Found")
+VLOOKUP: =VLOOKUP(lookup_value, table_array, col_index_num, FALSE) -> Always use FALSE for exact match.
+Conditional Sum & Count: =SUMIFS(sum_range, criteria_range1, criteria1) and =COUNTIFS(criteria_range1, criteria1).
+IF with AND/OR: =IF(AND(A2>50, B2="Pass"), "Approved", "Review")
+
+=== IBM SPSS: DESCRIPTIVE STATISTICS & DATA EXPLORATION ===
+Frequency Tables & Bar/Pie Charts: Analyze -> Descriptive Statistics -> Frequencies -> Move variable -> Click Charts/Statistics -> OK.
+Mean, SD, Skewness, Kurtosis, Normality Tests (Shapiro-Wilk / Kolmogorov-Smirnov): Analyze -> Descriptive Statistics -> Explore -> Move variable to Dependent List -> Click Plots -> Check "Normality plots with tests" -> Continue -> OK.
+Cross-Tabulation & Chi-Square Test of Independence: Analyze -> Descriptive Statistics -> Crosstabs -> Put Row & Column variables -> Click Statistics -> Check "Chi-square" -> Continue -> OK. (Reject H0 if Asymp. Sig. p-value < 0.05).
+
+=== IBM SPSS: HYPOTHESIS TESTING (T-TESTS & ANOVA) ===
+One-Sample T-Test (Compare sample mean to known value): Analyze -> Compare Means and Proportions -> One-Sample T Test -> Select Test Variable -> Enter Test Value -> OK.
+Independent-Samples T-Test (Compare means of two unrelated groups): Analyze -> Compare Means and Proportions -> Independent-Samples T Test -> Test Variable (continuous) -> Grouping Variable (define groups e.g. 1 and 2) -> OK. Check Levene's Test first: if Sig. > 0.05 read top row (Equal variances assumed), if Sig. <= 0.05 read bottom row.
+Paired-Samples T-Test (Before vs After measurements): Analyze -> Compare Means and Proportions -> Paired-Samples T Test -> Select Pair of variables -> OK.
+One-Way ANOVA (Compare means across 3 or more groups): Analyze -> Compare Means and Proportions -> One-Way ANOVA -> Dependent List (continuous) -> Factor (categorical group) -> Post Hoc (select Tukey for pairwise comparison) -> OK.
+
+=== IBM SPSS: CORRELATION & REGRESSION ANALYSIS ===
+Bivariate Correlation (Pearson & Spearman): Analyze -> Correlate -> Bivariate -> Move variables -> Check Pearson (parametric) or Spearman (non-parametric) -> OK.
+Simple & Multiple Linear Regression: Analyze -> Regression -> Linear -> Move Dependent variable (Y) and Independent variables (X1, X2...) -> Click Statistics (check Estimates, Model fit, Collinearity diagnostics) -> OK. Check ANOVA table Sig. < 0.05 for overall model significance and Coefficients table Sig. < 0.05 for individual predictors.
+Binary Logistic Regression: Analyze -> Regression -> Binary Logistic -> Move binary Dependent variable (0/1) and Covariates -> OK.
+
+=== MICROSOFT EXCEL: QUANTITATIVE RISK, TIME-SERIES & SIMULATION ===
+Value at Risk (Parametric VaR): =NORM.INV(1 - confidence_level, portfolio_mean, portfolio_sd) -> Example for 95% VaR: =NORM.INV(0.05, mean_return, sd_return).
+Historical Value at Risk (VaR): =PERCENTILE.INC(returns_range, 0.05) -> 5th percentile of historical daily returns.
+Sharpe Ratio Calculation: =(AVERAGE(portfolio_returns) - risk_free_rate) / STDEV.S(portfolio_returns)
+Exponential Moving Average (EMA): Current_EMA = (Current_Price * k) + (Previous_EMA * (1 - k)), where k = 2 / (N + 1).
+Simple Moving Average (SMA): =AVERAGE(B2:B6) dragged down across the time series.
+Monte Carlo Random Normal Return: =NORM.INV(RAND(), mean, standard_dev) -> Generates simulated random returns following a Normal distribution.
+Black-Scholes d1 & d2 Components: d1 = (LN(S/K) + (r + (sigma^2)/2)*T) / (sigma*SQRT(T)) and d2 = d1 - sigma*SQRT(T).
+Option Payoff Formulas: Call Payoff = =MAX(S - K, 0), Put Payoff = =MAX(K - S, 0).
+
+=== MICROSOFT EXCEL: DATA ANALYSIS TOOLPAK, SOLVER & PIVOT TABLES ===
+Enable Data Analysis ToolPak (Regression, ANOVA, Histograms): File -> Options -> Add-ins -> Manage: Excel Add-ins -> Go -> Check "Analysis ToolPak" and "Solver Add-in" -> OK. (Found under Data tab).
+Linear Programming / Portfolio Optimization (Solver): Data -> Solver -> Set Objective (Max Return or Min Variance) -> By Changing Variable Cells (Weights) -> Subject to Constraints (Sum of weights = 1, weights >= 0) -> Select Simplex LP or GRG Nonlinear -> Solve.
+Goal Seek (Break-even / Implied Volatility): Data -> What-If Analysis -> Goal Seek -> Set cell (Formula cell) -> To value (Target output) -> By changing cell (Input variable).
+Pivot Table Creation: Select dataset -> Insert -> PivotTable -> Drag categorical fields to Rows/Columns, numerical fields to Values (change Value Field Settings to Sum, Average, Count, or StdDev).
+Index-Match (Two-Way Lookup): =INDEX(return_range, MATCH(lookup_value, lookup_column, 0))
+
+=== IBM SPSS: NON-PARAMETRIC TESTS (WHEN DATA IS NOT NORMAL) ===
+Mann-Whitney U Test (Non-parametric alternative to Independent-Samples T-Test): Analyze -> Nonparametric Tests -> Legacy Dialogs -> 2 Independent Samples -> Move Test Variable and Grouping Variable -> Define Groups -> Check "Mann-Whitney U" -> OK.
+Wilcoxon Signed-Rank Test (Non-parametric alternative to Paired-Samples T-Test): Analyze -> Nonparametric Tests -> Legacy Dialogs -> 2 Related Samples -> Select Variable Pair -> Check "Wilcoxon" -> OK.
+Kruskal-Wallis Test (Non-parametric alternative to One-Way ANOVA): Analyze -> Nonparametric Tests -> Legacy Dialogs -> K Independent Samples -> Move Test Variable and Grouping Variable (Define Range) -> Check "Kruskal-Wallis H" -> OK.
+Chi-Square Goodness-of-Fit Test: Analyze -> Nonparametric Tests -> Legacy Dialogs -> Chi-square -> Move categorical variable -> Enter expected values -> OK.
+
+=== IBM SPSS: MULTIVARIATE, RELIABILITY & HYPOTHESIS DECISION RULES ===
+Two-Way ANOVA (Two categorical factors on one continuous DV): Analyze -> General Linear Model -> Univariate -> Move Dependent Variable -> Move both factors to Fixed Factor(s) -> Plots (for interaction plot) -> Post Hoc -> OK.
+Reliability Analysis (Cronbach's Alpha for questionnaires): Analyze -> Scale -> Reliability Analysis -> Move scale items into Items box -> Model: Alpha -> OK. (Cronbach's Alpha >= 0.70 indicates acceptable internal consistency).
+Principal Component Analysis / Factor Analysis: Analyze -> Dimension Reduction -> Factor -> Move variables -> Extraction (Principal components, Eigenvalues > 1) -> Rotation (Varimax) -> OK.
+Universal SPSS Hypothesis Testing Decision Rule: Always check the Sig. (p-value) column. If Sig. < alpha (usually 0.05), REJECT the Null Hypothesis (H0) — result is statistically significant. If Sig. >= alpha (0.05), DO NOT REJECT H0.
+
+=== EXAM GUIDE: HOW TO READ SPSS OUTPUT TABLES & P-VALUES ===
+1-Tailed vs 2-Tailed P-Value Rule in SPSS:
+- SPSS 27 and newer versions show BOTH "One-Sided p" and "Two-Sided p" columns. For a directional (1-tailed) hypothesis (< or >), read "One-Sided p" directly ONLY IF the t-statistic sign matches the alternative hypothesis direction (e.g., negative t for <, positive t for >).
+- Older SPSS versions show only "Sig. (2-tailed)". To get a 1-tailed p-value, divide "Sig. (2-tailed)" by 2 (p = Sig. / 2), provided the sample mean is in the hypothesized direction.
+- For a non-directional (2-tailed) hypothesis (not equal !=), always use "Two-Sided p" or "Sig. (2-tailed)" without dividing.
+
+Reading Independent-Samples T-Test Output (Levene's Test Rule):
+- Step 1: Look at "Levene's Test for Equality of Variances" (F and Sig.).
+- If Levene's Sig. > 0.05: Variances are equal -> Read the TOP row ("Equal variances assumed") for t, df, and p-value.
+- If Levene's Sig. <= 0.05: Variances are NOT equal -> Read the BOTTOM row ("Equal variances not assumed") for t, df, and p-value.
+
+Reading One-Way ANOVA & Post-Hoc Output:
+- First check the main ANOVA table: If Sig. < 0.05, at least one group mean is significantly different.
+- Next check the "Multiple Comparisons (Tukey HSD)" table: Any pair of groups with Sig. < 0.05 has a statistically significant difference between their means.
+
+Reading Linear Regression Output Tables:
+- Model Summary Table: Look at "R Square" (proportion of variance in Y explained by X) and "Adjusted R Square" (preferred for Multiple Regression).
+- ANOVA Table: If Sig. < 0.05, the overall regression model is statistically significant.
+- Coefficients Table: Unstandardized "B" gives the regression equation (Y = B0 + B1*X1 + B2*X2). Check "Sig." for each predictor: if Sig. < 0.05, that variable significantly predicts Y. Check "VIF" in Collinearity Statistics: if VIF > 10 (or > 5), multicollinearity is a problem.
+
+Reading Chi-Square Crosstabs Output:
+- Check the "Pearson Chi-Square" row in the Chi-Square Tests table. If "Asymptotic Significance (2-sided)" < 0.05, there is a significant association/relationship between the two categorical variables (reject independence). Check the footnote for "cells have expected count less than 5" (should be < 20% of cells; otherwise use Fisher's Exact Test).
+
+=== EXAM GUIDE: COMMON EXCEL PRACTICAL SCENARIOS ===
+Finding Probability from Normal Distribution:
+- Less than X, P(X < x): =NORM.DIST(x, mean, sd, TRUE)
+- Greater than X, P(X > x): =1 - NORM.DIST(x, mean, sd, TRUE)
+- Between A and B, P(a < X < b): =NORM.DIST(b, mean, sd, TRUE) - NORM.DIST(a, mean, sd, TRUE)
+- Finding X given top percentage (e.g. top 5% cutoff): =NORM.INV(0.95, mean, sd)
+- Finding X given bottom percentage (e.g. bottom 5% / 95% VaR): =NORM.INV(0.05, mean, sd)
+
+Finding Probability from Binomial Distribution:
+- Exactly k successes, P(X = k): =BINOM.DIST(k, n, p, FALSE)
+- At most k successes, P(X <= k): =BINOM.DIST(k, n, p, TRUE)
+- At least k successes, P(X >= k): =1 - BINOM.DIST(k - 1, n, p, TRUE)
+
+Excel Regression ToolPak Output Interpretation:
+- Data -> Data Analysis -> Regression -> Input Y Range and X Range -> Check "Labels" -> OK.
+- Check "Significance F" in ANOVA table (< 0.05 means model is valid).
+- Check "P-value" column for each X variable (< 0.05 means variable is significant).
+- Check "Coefficients" column to write the prediction equation.
+
+=== MICROSOFT EXCEL: ACTUARIAL, BOND PRICING & YIELD FUNCTIONS ===
+Bond Price Calculation: =PRICE(settlement, maturity, rate, yld, redemption, frequency, [basis]) -> Returns price per $100 face value.
+Bond Yield to Maturity (YTM): =YIELD(settlement, maturity, rate, pr, redemption, frequency, [basis])
+Macaulay Duration: =DURATION(settlement, maturity, coupon, yld, frequency, [basis])
+Modified Duration (Interest Rate Sensitivity): =MDURATION(settlement, maturity, coupon, yld, frequency, [basis])
+Internal Rate of Return for Irregular Cash Flows: =XIRR(values, dates, [guess])
+Net Present Value for Irregular Cash Flows: =XNPV(rate, values, dates)
+Effective Annual Interest Rate (EAR): =EFFECT(nominal_rate, npery) -> Converts nominal rate to effective annual rate.
+Nominal Annual Interest Rate: =NOMINAL(effect_rate, npery)
+
+=== MICROSOFT EXCEL: STATISTICAL HYPOTHESIS TESTS & DISTRIBUTIONS ===
+T-Distribution Right-Tail P-Value: =T.DIST.RT(x, deg_freedom)
+T-Distribution Two-Tail P-Value: =T.DIST.2T(x, deg_freedom)
+Inverse T-Distribution (Critical t-value): =T.INV.2T(probability, deg_freedom) -> Example for 95% confidence (alpha=0.05): =T.INV.2T(0.05, df).
+Chi-Square Right-Tail P-Value: =CHISQ.DIST.RT(x, deg_freedom)
+Chi-Square Critical Value: =CHISQ.INV.RT(probability, deg_freedom)
+F-Distribution Right-Tail P-Value: =F.DIST.RT(x, deg_freedom1, deg_freedom2)
+F-Distribution Critical Value: =F.INV.RT(probability, deg_freedom1, deg_freedom2)
+Direct T-Test P-Value Between Two Arrays: =T.TEST(array1, array2, tails, type) -> tails: 1 or 2; type: 1=Paired, 2=Two-sample equal variance, 3=Two-sample unequal variance.
+Direct Chi-Square Independence Test P-Value: =CHISQ.TEST(actual_range, expected_range)
+
+=== MICROSOFT EXCEL: ADVANCED DATA CLEANING & DYNAMIC ARRAYS ===
+Remove Extra Spaces & Non-Printable Characters: =TRIM(CLEAN(A2))
+Extract Text Before/After Delimiter: =TEXTBEFORE(A2, "-") and =TEXTAFTER(A2, "-")
+Filter Data Dynamically by Criteria: =FILTER(A2:D100, (C2:C100="Approved")*(D2:D100>5000), "No Match")
+Get Unique List of Items: =UNIQUE(A2:A100)
+Sort Data Dynamically: =SORT(A2:D100, 4, -1) -> Sorts by 4th column in descending (-1) order.
+Handle Formula Errors Gracefully: =IFERROR(A2/B2, 0)
+
+=== IBM SPSS: TIME-SERIES FORECASTING & SURVIVAL ANALYSIS ===
+Define Date & Time Structure in SPSS: Data -> Define Date and Time -> Select Year, Quarters, Months -> Enter Start Date -> OK.
+Create Time-Series Sequence Charts: Analyze -> Forecasting -> Sequence Charts -> Move variable
+
+=== IBM SPSS: REGRESSION ASSUMPTIONS & DIAGNOSTIC CHECKS ===
+Checking Linearity & Homoscedasticity (Residual Plots): Analyze -> Regression -> Linear -> Click Plots -> Move *ZRESID to Y axis and *ZPRED to X axis -> Continue -> OK. (Random scatter with no funnel shape means homoscedasticity holds).
+Checking Normality of Residuals: In Linear Regression -> Click Plots -> Check "Histogram" and "Normal probability plot" -> Continue -> OK.
+Checking Autocorrelation (Durbin-Watson Test for Time-Series Regression): In Linear Regression -> Click Statistics -> Check "Durbin-Watson" -> Continue -> OK. (Value near 2.0 indicates no autocorrelation; < 1.5 or > 2.5 signals autocorrelation).
+Detecting Outliers & Influential Cases (Cook's Distance & Mahalanobis): In Linear Regression -> Click Save -> Check "Mahalanobis" and "Cook's" under Distances -> Continue -> OK. (Cook's Distance > 1.0 indicates an influential outlier).
+Multicollinearity Check (VIF & Tolerance): In Linear Regression -> Click Statistics -> Check "Collinearity diagnostics" -> Continue -> OK. (Tolerance < 0.1 or VIF > 10 indicates severe multicollinearity).
+
+=== IBM SPSS: ADVANCED MULTIVARIATE & CLASSIFICATION MODELS ===
+Discriminant Analysis (Classify cases into categorical groups): Analyze -> Classify -> Discriminant -> Grouping Variable (Define Range) -> Independents -> Statistics (Means, Univariate ANOVAs, Box's M) -> Classify (Summary table / Leave-one-out) -> OK.
+K-Means Cluster Analysis (Segment customers/portfolios when K is known): Analyze -> Classify -> K-Means Cluster -> Move continuous variables -> Specify Number of Clusters -> Save (Cluster membership) -> OK.
+Hierarchical Cluster Analysis (Dendrogram & unknown K): Analyze -> Classify -> Hierarchical Cluster -> Move variables -> Plots (Check Dendrogram) -> Method (Ward's method, Squared Euclidean distance) -> OK.
+Repeated Measures ANOVA (Same subjects measured 3+ times): Analyze -> General Linear Model -> Repeated Measures -> Define Within-Subject Factor Name & Number of Levels -> Define -> Move time-point variables -> Options (Compare main effects, Bonferroni) -> OK.
+ANCOVA (Analysis of Covariance - Control for continuous covariate): Analyze -> General Linear Model -> Univariate -> Dependent Variable -> Fixed Factor(s) -> Covariate(s) -> OK.
+
+=== IBM SPSS: DATA PREPARATION, MISSING VALUES & MERGING ===
+Handling Missing Values (Define User-Missing): Variable View -> Click "Missing" column cell -> Select "Discrete missing values" (e.g., -99, 999) -> OK.
+Replace Missing Values (Mean / Linear Interpolation): Transform -> Replace Missing Values -> Move variable -> Method (Series mean or Linear interpolation) -> OK.
+Visual Binning (Group continuous variable into equal intervals/percentiles): Transform -> Visual Binning -> Move variable -> Make Cutpoints (Equal Percentiles Based on Scanned Cases) -> Make Labels -> OK.
+Identify Duplicate Cases: Data -> Identify Duplicate Cases -> Define matching cases by (ID variable) -> OK.
+Merge Two Datasets (Add Cases / Append Rows): Data -> Merge Files -> Add Cases -> Browse second .sav file -> Pair unmatched variables -> OK.
+Merge Two Datasets (Add Variables / VLOOKUP-style Join by ID): Sort both files by
+
+=== UNIVERSITY LEVEL EXCEL: PORTFOLIO THEORY, MATRIX ALGEBRA & CAPM ===
+Matrix Multiplication (Portfolio Variance w' * Cov * w): =MMULT(MMULT(TRANSPOSE(weights_range), cov_matrix_range), weights_range) -> Note: Press Ctrl+Shift+Enter in older Excel versions.
+Matrix Inverse (Solving Systems of Linear Equations): =MINVERSE(matrix_range)
+Matrix Determinant: =MDETERM(matrix_range)
+Covariance Matrix via Data Analysis ToolPak: Data -> Data Analysis -> Covariance -> Input Range (Asset Returns columns) -> Check Labels -> OK.
+CAPM Beta Calculation (Slope of Stock vs Market Returns): =SLOPE(stock_returns_range, market_returns_range)
+CAPM Alpha (Jensen's Alpha): =INTERCEPT(stock_returns_range, market_returns_range)
+Portfolio Standard Deviation (2 Assets): =SQRT((w1^2)*(sd1^2) + (w2^2)*(sd2^2) + 2*w1*w2*correl*sd1*sd2)
+Expected Shortfall / Conditional VaR (CVaR at 95%): =AVERAGEIF(returns_range, "<" & PERCENTILE.INC(returns_range, 0.05))
+Geometric Mean Return (CAGR / Compound Return): =GEOMEAN(1 + returns_range) - 1
+
+=== UNIVERSITY LEVEL EXCEL: ACTUARIAL ANNUITIES, DEPRECIATION & LOAN SCHEDULES ===
+Cumulative Interest Paid Between Two Periods: =CUMIPMT(rate, nper, pv, start_period, end_period, type)
+Cumulative Principal Paid Between Two Periods: =CUMPRINC(rate, nper, pv, start_period, end_period, type)
+Interest Portion of a Specific Payment: =IPMT(rate, per, nper, pv)
+Principal Portion of a Specific Payment: =PPMT(rate, per, nper, pv)
+Straight-Line Depreciation: =SLN(cost, salvage, life)
+Double-Declining Balance Depreciation: =DDB(cost, salvage, life, period, [factor])
+Net Present Value with Growth / Annuity Due: Use type = 1 in =PV(rate, nper, pmt, [fv], 1) for payments at the beginning of each period (Annuity Due).
+Interpolation & Forecast (Linear Trend): =FORECAST.LINEAR(target_x, known_y's, known_x's)
+Exponential Smoothing Forecast (ETS): =FORECAST.ETS(target_date, values, timeline, [seasonality], [data_completion])
+
+=== UNIVERSITY LEVEL SPSS: MULTIVARIATE & GENERALIZED LINEAR MODELS (GLM) ===
+MANOVA (Multivariate Analysis of Variance - Multiple Continuous DVs): Analyze -> General Linear Model -> Multivariate -> Move multiple Dependent Variables -> Move categorical Fixed Factor(s) -> Options (Homogeneity tests / Box's M, Descriptive statistics) -> OK.
+Reading MANOVA Output (Multivariate Tests Table):
+- Use "Pillai's Trace" if Box's M Sig. < 0.001 (most robust when covariance matrices are unequal).
+- Use "Wilks' Lambda" when Box's M assumption is met (Sig. > 0.001). If Multivariate Sig. < 0.05, check individual "Tests of Between-Subjects Effects".
+Multinomial Logistic Regression (Nominal DV with 3+ categories): Analyze -> Regression -> Multinomial Logistic -> Dependent Variable (Reference Category: First or Last) -> Factors (categorical) & Covariates (continuous) -> Statistics (Likelihood ratio tests, Parameter estimates) -> OK.
+Ordinal Logistic Regression (Ordered Categorical DV e.g. Low/Medium/High): Analyze -> Regression -> Ordinal -> Dependent -> Factors & Covariates -> Output (Test of parallel lines) -> OK. (Proportional odds assumption holds if Test of Parallel Lines Sig
+
+=== HONOURS LEVEL EXCEL: STOCHASTIC CALCULUS, VOLATILITY & RISK MODELING ===
+Annualized Historical Volatility (Daily Returns): =STDEV.S(daily_returns_range) * SQRT(252)
+Logarithmic Return (Continuous Compounding): =LN(Price_t / Price_t_minus_1)
+EWMA Volatility (RiskMetrics Lambda = 0.94): Variance_t = 0.94 * Variance_t_minus_1 + 0.06 * (Return_t_minus_1 ^ 2)
+Geometric Brownian Motion (GBM) Stock Price Simulation: =S0 * EXP((mu - 0.5 * sigma^2) * dt + sigma * SQRT(dt) * NORM.S.INV(RAND()))
+Cholesky Decomposition for Correlated Random Variables (2 Assets): Z1 = NORM.S.INV(RAND()), Z2 = rho * Z1 + SQRT(1 - rho^2) * NORM.S.INV(RAND())
+Maximum Drawdown (Peak-to-Trough Loss): =MIN((Current_Value - MAX($B$2:B2)) / MAX($B$2:B2))
+Sortino Ratio (Downside Risk-Adjusted Return): =(AVERAGE(returns) - MAR) / STDEV.S(IF(returns < MAR, returns))
+Treynor Ratio (Systematic Risk-Adjusted Return): =(AVERAGE(portfolio_returns) - risk_free_rate) / Beta
+Information Ratio (Active Return vs Tracking Error): =AVERAGE(portfolio_returns - benchmark_returns) / STDEV.S(portfolio_returns - benchmark_returns)
+
+=== HONOURS LEVEL EXCEL: ECONOMETRICS, DATABASE & LAMBDA FUNCTIONS ===
+Database Statistical Functions (Conditional Stats on Tables):
+- =DAVERAGE(database, field, criteria_range)
+- =DSTDEV(database, field, criteria_range)
+- =DSUM(database, field, criteria_range)
+- =DCOUNT(database, field, criteria_range)
+Sum of Squared Residuals (SSR / SSE): =SUMXMY2(actual_y_range, predicted_y_range)
+Standard Error of Regression (LINEST Array Output): =LINEST(known_y's, known_x's, TRUE, TRUE) -> Returns slopes, intercept, standard errors, R2, F-statistic, and degrees of freedom.
+Weighted Average Calculation: =SUMPRODUCT(values_range, weights_range) / SUM(weights_range)
+Custom Reusable Function (LAMBDA): =LAMBDA(x, y, SQRT(x^2 + y^2))(3, 4) -> Define in Formulas -> Name Manager to create custom Excel functions without VBA.
+Two-Variable Sensitivity Table (Data Table): Select table with
+
+=== INDUSTRY QUANT EXCEL: OPTION GREEKS, CONVEXITY & FIXED INCOME ===
+Black-Scholes Call Option Price: =S*NORM.S.DIST(d1, TRUE) - K*EXP(-r*T)*NORM.S.DIST(d2, TRUE)
+Black-Scholes Put Option Price: =K*EXP(-r*T)*NORM.S.DIST(-d2, TRUE) - S*NORM.S.DIST(-d1, TRUE)
+Option Delta (Sensitivity to Underlying Price): Call Delta = =NORM.S.DIST(d1, TRUE), Put Delta = =NORM.S.DIST(d1, TRUE) - 1
+Option Gamma (Curvature / Delta Sensitivity): =NORM.S.DIST(d1, FALSE) / (S * sigma * SQRT(T))
+Option Vega (Sensitivity to Volatility): =S * NORM.S.DIST(d1, FALSE) * SQRT(T)
+Option Theta (Time Decay): Call Theta = =-(S * NORM.S.DIST(d1, FALSE) * sigma) / (2 * SQRT(T)) - r * K * EXP(-r * T) * NORM.S.DIST(d2, TRUE)
+Bond Convexity Approximation: =(Price_Down + Price_Up - 2 * Price_0) / (2 * Price_0 * (Delta_Yield ^ 2))
+Bond Price Change Using Duration & Convexity: Delta_P / P = -Modified_Duration * Delta_y + 0.5 * Convexity * (Delta_y ^ 2)
+Accrued Interest Calculation: =ACCRINT(issue, first_interest, settlement, rate, par, frequency, [basis])
+
+=== INDUSTRY QUANT EXCEL: POWER QUERY, VBA MACROS & SIMULATION ===
+Power Query (ETL / Import & Transform Large Datasets): Data -> Get Data -> From File (CSV/Excel/Folder) -> Transform Data -> Remove Columns / Filter / Merge Queries -> Close & Load.
+Essential Excel VBA Shortcuts & Snippets:
+- Open VBA Editor: Alt + F11
+- Loop through cells in VBA: For i = 2 To 100: Cells(i, 3).Value = Cells(i, 1).Value * Cells(i, 2).Value: Next i
+- Turn off screen updating for fast macros: Application.ScreenUpdating = False (set True at end).
+- Custom User-Defined Function (UDF) in VBA: Function SharpeRatio(rng As Range, rf As Double) As Double ... End Function
+Inverse Transform Sampling for Exponential Distribution (Poisson Arrivals / Credit Default Time): =-LN(1 - RAND()) / lambda
+Antithetic Variates (Variance Reduction in Monte Carlo): Generate Z1 = NORM.S.INV(RAND()) and pair with Z2 = -Z1 to reduce simulation variance.
+Statistical Power & Sample Size (Normal Approximation): n = ((Z_alpha + Z_beta) * sigma / Margin_of_Error) ^ 2
+
+=== INDUSTRY QUANT SPSS: ROC CURVES, BOOTSTR
