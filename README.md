@@ -21,7 +21,7 @@ I originally built a prototype for that exam, and later engineered it into **Qua
 1. Install Ollama from https://ollama.com/ and download the lightweight model:
    `ollama pull qwen2.5:0.5b`
 2. Clone this repository and install dependencies:
-   `git clone https://github.com/YOUR_USERNAME/QuantStat-Offline-RAG-Tutor.git`
+   `git clone https://github.com/dilshan-athapaththu/QuantStat-Offline-RAG-Tutor.git`
    `cd QuantStat-Offline-RAG-Tutor`
    `pip install -r requirements.txt`
 3. Launch the standalone desktop app (Windows) or run via Streamlit:
